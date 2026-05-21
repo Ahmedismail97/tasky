@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasky — a quiet task manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div class="masthead__brand">
+          <span class="dot"></span>
+          <span class="wordmark">tasky</span>
+        </div>
+        <p class="masthead__tag">
+          a <em>quiet</em> place to keep track of what's next
+        </p>
+      </header>
+
+      <section class="composer">
+        <form id="task-form" class="composer__form" autocomplete="off">
+          <input
+            id="task-input"
+            type="text"
+            name="title"
+            placeholder="What needs doing?"
+            maxlength="200"
+            required
+          />
+          <button type="submit" class="btn btn--primary">
+            <span>add</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <nav class="filters" role="tablist">
+        <button class="filter is-active" data-filter="all" role="tab">All</button>
+        <button class="filter" data-filter="active" role="tab">Active</button>
+        <button class="filter" data-filter="completed" role="tab">Done</button>
+        <span class="filters__count" id="count">0 tasks</span>
+      </nav>
+
+      <ul id="task-list" class="tasks" aria-live="polite"></ul>
+
+      <div id="empty" class="empty" hidden>
+        <p>Nothing here yet.</p>
+        <p class="empty__hint">Add your first task above.</p>
+      </div>
+
+      <footer class="footing">
+        <span>Frontend · HTML / CSS / JS</span>
+        <span class="sep">·</span>
+        <span>Backend · Express</span>
+        <span class="sep">·</span>
+        <span>Database · MongoDB</span>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
